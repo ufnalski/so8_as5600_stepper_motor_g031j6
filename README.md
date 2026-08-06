@@ -1,8 +1,8 @@
-# AS5600 stepper motor drive using low-pin-count (SO8) uC [STM32G0316J6]
+# AS5600 stepper motor drive using low-pin-count (SO8) uC [STM32G031J6]
 
 Me playing with a low-pin-count (SO8) uC. The goal is to build a closed-loop drive with an 8-pin microcontroller. This means that effectively 4 pins are at our disposal if we want to keep the debug interface available :slightly_smiling_face: Two pins are used to control DRV8825. The remaining two pins are for I2C - an absolute encoder and the interaction with an external system (here the source of a reference signal) have to be on that bus. This is to inspire you to experiment with I2C slaves. We usually use the I2C bus to communicate with sensors - the part on our side is to develop a code for the I2C master. Here we will develop a [potentiometer](https://github.com/ufnalski/i2c_slave_potentiometer_demo_l432kc) connected to the drive over the I2C bus. We will also develop an I2C slave compatible with an exemplary serial plotter - this is to circumvent the lack of spare pins to configure UART and create a VCP.
 
-![STM32G0316J6 low-pin-count (SO8) uC](/Assets/Images/so8_pin_layout.JPG)
+![STM32G031J6 low-pin-count (SO8) uC](/Assets/Images/so8_pin_layout.JPG)
 
 # Missing files?
 Don't worry. Just log in to MyST and hit Alt-K to generate /Drivers/CMCIS/ and /Drivers/STM32G0xx_HAL_Driver/ based on the .ioc file. After a couple of seconds your project will be ready for building.
@@ -14,14 +14,14 @@ Don't worry. Just log in to MyST and hit Alt-K to generate /Drivers/CMCIS/ and /
 > Remove LD2 to enable SDA on PA12.
 
 > [!NOTE]
-> The evaluation board is marked NRND, however the uC itself is in volume production. There is also the STM32C011J6 uC if you look for another SO8 one for your project.
+> The evaluation board is marked NRND, however the uC itself is in volume production. There is also the [STM32C011J6](https://github.com/ufnalski/so8_as5600_stepper_motor_c011j6) uC if you look for another SO8 one for your project.
 
 # BOM
 * [NEMA17 17HS4023 stepper motor](https://elektroweb.pl/pl/silniki-krokowe/1194-silnik-krokowy-nema17-17hs4023-42mm-druk-3d-cnc.html)
 * [DRV8825 stepper motor controller](https://elektroweb.pl/pl/sterowniki-silnikow-krokowych/92-drv8825-sterownik-silnika-krokowego-stepstick-radiator.html)
 * [AS5600 angle sensor](https://sklep.msalamon.pl/produkt/as5600-enkoder-magnetyczny-12-bit/)
 
-![STM32G0316J6 stepper motor drive in action](/Assets/Images/so8_uC_stepper_motor_drive_in_action.jpg)
+![STM32G031J6 stepper motor drive in action](/Assets/Images/so8_uC_stepper_motor_drive_in_action.jpg)
 
 # Libraries
 * [AMS AS5600 Driver](https://github.com/raulgotor/ams_as5600) (Raul Gotor, raulgotor, MIT License)
@@ -37,7 +37,7 @@ Don't worry. Just log in to MyST and hit Alt-K to generate /Drivers/CMCIS/ and /
 * [STLINK-V3MINIE STLINK-V3 compact in-circuit debugger and programmer for STM32](https://www.st.com/en/development-tools/stlink-v3minie.html) (STMicroelectronics)
 * [STM32G031J6 Mainstream Arm Cortex-M0+ MCU with 32 Kbytes of Flash memory, 8 Kbytes RAM, 64 MHz CPU, 2x USART, timers, ADC, comm. I/F, 1.7-3.6V](https://www.st.com/en/microcontrollers-microprocessors/stm32g031j6.html) (STMicroelectronics)
 
-![STM32G0316J6 option bytes](/Assets/Images/stm32g031_option_bytes.JPG)
+![STM32G031J6 option bytes](/Assets/Images/stm32g031_option_bytes.JPG)
 
 > [!IMPORTANT]
 > Use the option bytes to resolve conflict between NRST and TIM2_CH1.
